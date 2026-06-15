@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriVerse AI — Eat Smarter. Train Better. Live Healthier.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">NutriVerse <span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#search">Search</a></li>
+        <li><a href="#ai-rec">AI Plans</a></li>
+        <li><a href="#meals">Meals</a></li>
+        <li><a href="#diet-plans">Diet Plans</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#newsletter" class="btn-outline">Sign Up</a>
+        <a href="#ai-rec" class="btn-primary">Get Started</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating food elements -->
+    <div class="floating-foods" aria-hidden="true">
+      <div class="food-item f1">🥑</div>
+      <div class="food-item f2">🍓</div>
+      <div class="food-item f3">🥦</div>
+      <div class="food-item f4">🍋</div>
+      <div class="food-item f5">🥝</div>
+      <div class="food-item f6">🥗</div>
+      <div class="food-item f7">💪</div>
+      <div class="food-item f8">🫐</div>
+      <div class="food-item f9">🥕</div>
+      <div class="food-item f10">🍇</div>
+      <div class="food-item f11">🥤</div>
+      <div class="food-item f12">🏃</div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Nutrition Intelligence
+      </div>
+      <h1 class="hero-headline">
+        Eat Smarter.<br />
+        <span class="gradient-text">Train Better.</span><br />
+        Live Healthier.
+      </h1>
+      <p class="hero-sub">Your personal AI nutrition coach — discover meals, track macros, and build plans tailored to your goals and lifestyle.</p>
+      <div class="hero-ctas">
+        <a href="#diet-plans" class="btn-hero-primary">Explore Plans</a>
+        <a href="#ai-rec" class="btn-hero-outline">Get Recommendations</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-n">50K+</span><span class="stat-l">Recipes</span></div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat"><span class="stat-n">200+</span><span class="stat-l">Diet Plans</span></div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat"><span class="stat-n">1M+</span><span class="stat-l">Active Users</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-3d">
+        <div class="card-inner">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80" alt="Healthy meal bowl" class="hero-img" />
+          <div class="card-overlay">
+            <div class="macro-pill protein">Protein 32g</div>
+            <div class="macro-pill carbs">Carbs 45g</div>
+            <div class="macro-pill fat">Fat 12g</div>
+            <div class="calorie-badge">420 kcal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ========== SMART SEARCH ========== -->
+  <section class="search-section section" id="search">
+    <div class="container">
+      <div class="section-label">Smart Nutrition Search</div>
+      <h2 class="section-title">Find Your Perfect <span class="gradient-text">Nutrition</span></h2>
+      <p class="section-sub">Search from 50,000+ healthy recipes, meals, and products curated by nutritionists.</p>
+
+      <div class="search-box-wrap">
+        <div class="search-box glass">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search meals, foods, nutrients..." class="search-input" autocomplete="off" />
+          <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+        <div class="search-tags">
+          <button class="tag active" data-tag="all">All</button>
+          <button class="tag" data-tag="protein">Protein-Rich</button>
+          <button class="tag" data-tag="weight-loss">Weight Loss</button>
+          <button class="tag" data-tag="muscle">Muscle Gain</button>
+          <button class="tag" data-tag="vegan">Vegan</button>
+          <button class="tag" data-tag="keto">Keto</button>
+          <button class="tag" data-tag="snacks">Fitness Snacks</button>
+        </div>
+      </div>
+
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </section>
+
+  <!-- ========== AI RECOMMENDATIONS ========== -->
+  <section class="ai-rec-section section" id="ai-rec">
+    <div class="container">
+      <div class="section-label">AI-Powered</div>
+      <h2 class="section-title">Your Personalized <span class="gradient-text">Nutrition Plan</span></h2>
+      <p class="section-sub">Tell us about yourself and our AI will craft recommendations just for you.</p>
+
+      <div class="ai-rec-layout">
+        <div class="ai-form glass">
+          <h3 class="form-title">Customize Your Goals</h3>
+
+          <div class="form-group">
+            <label>Your Goal</label>
+            <div class="option-grid" id="goalGrid">
+              <button class="opt-btn active" data-val="weight-loss">⚡ Weight Loss</button>
+              <button class="opt-btn" data-val="muscle-gain">💪 Muscle Gain</button>
+              <button class="opt-btn" data-val="maintenance">🎯 Maintenance</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Age Group</label>
+            <div class="option-grid" id="ageGrid">
+              <button class="opt-btn active" data-val="18-25">18–25</button>
+              <button class="opt-btn" data-val="26-35">26–35</button>
+              <button class="opt-btn" data-val="36-45">36–45</button>
+              <button class="opt-btn" data-val="45+">45+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Dietary Preference</label>
+            <div class="option-grid" id="dietGrid">
+              <button class="opt-btn active" data-val="omnivore">🍗 Omnivore</button>
+              <button class="opt-btn" data-val="vegetarian">🥦 Vegetarian</button>
+              <button class="opt-btn" data-val="vegan">🌱 Vegan</button>
+              <button class="opt-btn" data-val="keto">🥑 Keto</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Activity Level</label>
+            <div class="option-grid" id="activityGrid">
+              <button class="opt-btn active" data-val="sedentary">😴 Sedentary</button>
+              <button class="opt-btn" data-val="moderate">🚶 Moderate</button>
+              <button class="opt-btn" data-val="active">🏃 Active</button>
+              <button class="opt-btn" data-val="athlete">🏆 Athlete</button>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" id="generateBtn">Generate My Plan ✨</button>
+        </div>
+
+        <div class="ai-results" id="aiResults">
+          <div class="ai-placeholder">
+            <div class="ai-pulse">🤖</div>
+            <p>Select your preferences and hit <strong>Generate My Plan</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED MEALS ========== -->
+  <section class="meals-section section" id="meals">
+    <div class="container">
+      <div class="section-label">Featured Meals</div>
+      <h2 class="section-title">Chef-Curated <span class="gradient-text">Healthy Meals</span></h2>
+      <p class="section-sub">Nutritionist-approved recipes with full macro breakdowns.</p>
+      <div class="meals-grid" id="mealsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== DIET PLANS ========== -->
+  <section class="diet-section section" id="diet-plans">
+    <div class="container">
+      <div class="section-label">Structured Diet Plans</div>
+      <h2 class="section-title">Plans Built For <span class="gradient-text">Your Goal</span></h2>
+      <p class="section-sub">Science-backed diet frameworks for every lifestyle and objective.</p>
+      <div class="plans-grid" id="plansGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS ========== -->
+  <section class="products-section section" id="products">
+    <div class="container">
+      <div class="section-label">Nutrition Products</div>
+      <h2 class="section-title">Premium <span class="gradient-text">Supplements</span></h2>
+      <p class="section-sub">Handpicked nutrition products trusted by elite athletes and nutritionists.</p>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== CALORIE CALCULATOR ========== -->
+  <section class="calc-section section" id="calculator">
+    <div class="container">
+      <div class="section-label">Daily Calorie Calculator</div>
+      <h2 class="section-title">Know Your <span class="gradient-text">Daily Needs</span></h2>
+      <p class="section-sub">Estimate your daily calorie requirements with the Mifflin-St Jeor formula.</p>
+
+      <div class="calc-layout">
+        <div class="calc-form glass">
+          <div class="calc-row">
+            <div class="calc-field">
+              <label>Age <span class="unit">(years)</span></label>
+              <input type="number" id="calcAge" placeholder="25" min="1" max="120" />
+            </div>
+            <div class="calc-field">
+              <label>Gender</label>
+              <div class="gender-btns">
+                <button class="gender-btn active" data-gender="male">♂ Male</button>
+                <button class="gender-btn" data-gender="female">♀ Female</button>
+              </div>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-field">
+              <label>Height <span class="unit">(cm)</span></label>
+              <input type="number" id="calcHeight" placeholder="175" min="50" max="250" />
+            </div>
+            <div class="calc-field">
+              <label>Weight <span class="unit">(kg)</span></label>
+              <input type="number" id="calcWeight" placeholder="70" min="20" max="300" />
+            </div>
+          </div>
+          <div class="calc-field">
+            <label>Activity Level</label>
+            <select id="calcActivity" class="calc-select">
+              <option value="1.2">Sedentary (little/no exercise)</option>
+              <option value="1.375">Light (1–3 days/week)</option>
+              <option value="1.55" selected>Moderate (3–5 days/week)</option>
+              <option value="1.725">Active (6–7 days/week)</option>
+              <option value="1.9">Very Active (hard exercise daily)</option>
+            </select>
+          </div>
+          <button class="btn-primary full-width" id="calcBtn">Calculate Calories 🔥</button>
+        </div>
+
+        <div class="calc-results glass" id="calcResults">
+          <div class="calc-placeholder">
+            <span class="calc-emoji">🔥</span>
+            <p>Enter your details to see your personalized calorie targets</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FITNESS FOOD ========== -->
+  <section class="fitness-section section" id="fitness">
+    <div class="container">
+      <div class="section-label">Fitness Nutrition</div>
+      <h2 class="section-title">Fuel Your <span class="gradient-text">Workout</span></h2>
+      <p class="section-sub">Nutrition recommendations tailored for your specific training style.</p>
+      <div class="fitness-grid" id="fitnessGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials-section section" id="testimonials">
+    <div class="container">
+      <div class="section-label">Success Stories</div>
+      <h2 class="section-title">Real People. <span class="gradient-text">Real Results.</span></h2>
+      <p class="section-sub">Thousands have transformed their lives with NutriVerse AI.</p>
+
+      <div class="testimonials-wrapper">
+        <div class="testimonials-track" id="testimonialsTrack"></div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats-section section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-icon">🍽️</div>
+          <div class="stat-number" data-target="50000">0</div>
+          <div class="stat-label">Healthy Recipes</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">👩‍⚕️</div>
+          <div class="stat-number" data-target="500">0</div>
+          <div class="stat-label">Nutrition Experts</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">🏃</div>
+          <div class="stat-number" data-target="1200000">0</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" data-target="200">0</div>
+          <div class="stat-label">Diet Plans</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== APP SHOWCASE ========== -->
+  <section class="app-section section" id="app">
+    <div class="container">
+      <div class="app-layout">
+        <div class="app-text">
+          <div class="section-label">Mobile App</div>
+          <h2 class="section-title">Your Nutrition Coach<br /><span class="gradient-text">In Your Pocket</span></h2>
+          <p class="section-sub">Track macros, log meals, follow plans, and get AI recommendations — all from your phone.</p>
+          <ul class="app-features">
+            <li><span class="feat-icon">📊</span> Real-time macro tracking</li>
+            <li><span class="feat-icon">🤖</span> AI-powered meal suggestions</li>
+            <li><span class="feat-icon">📅</span> Weekly meal planning</li>
+            <li><span class="feat-icon">🏆</span> Progress milestones & streaks</li>
+          </ul>
+          <div class="app-btns">
+            <a href="#" class="app-btn glass">🍎 App Store</a>
+            <a href="#" class="app-btn glass">▶️ Google Play</a>
+          </div>
+        </div>
+        <div class="app-mockup">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-header">
+                <div class="phone-status">9:41</div>
+                <div class="phone-title">NutriVerse AI</div>
+              </div>
+              <div class="phone-content">
+                <div class="phone-greeting">Good morning, Alex! 👋</div>
+                <div class="phone-cal-ring">
+                  <svg viewBox="0 0 120 120" class="ring-svg">
+                    <circle cx="60" cy="60" r="50" class="ring-bg" />
+                    <circle cx="60" cy="60" r="50" class="ring-progress" style="stroke-dasharray: 251; stroke-dashoffset: 75" />
+                    <text x="60" y="58" class="ring-num">1,850</text>
+                    <text x="60" y="73" class="ring-label">kcal left</text>
+                  </svg>
+                </div>
+                <div class="phone-macros">
+                  <div class="pmacro green">P: 88g</div>
+                  <div class="pmacro blue">C: 210g</div>
+                  <div class="pmacro orange">F: 52g</div>
+                </div>
+                <div class="phone-meals">
+                  <div class="phone-meal"><span>🌅 Breakfast</span><span>380 kcal</span></div>
+                  <div class="phone-meal"><span>☀️ Lunch</span><span>520 kcal</span></div>
+                  <div class="phone-meal active-meal"><span>🌙 Dinner</span><span>+ Add</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWSLETTER ========== -->
+  <section class="newsletter-section section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-card glass">
+        <div class="nl-orb nl-orb-1"></div>
+        <div class="nl-orb nl-orb-2"></div>
+        <div class="nl-content">
+          <div class="nl-icon">💌</div>
+          <h2 class="nl-title">Weekly Nutrition Drops</h2>
+          <p class="nl-sub">Get AI-curated meal plans, recipes, and fitness nutrition tips delivered every Monday. No spam, ever.</p>
+          <form class="nl-form" id="nlForm" onsubmit="return false;">
+            <input type="email" class="nl-input" placeholder="your@email.com" id="nlEmail" required />
+            <button type="submit" class="btn-primary" id="nlSubmit">Subscribe Free</button>
+          </form>
+          <p class="nl-fine">Join 120,000+ subscribers. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">🌿</span>
+            <span class="logo-text">NutriVerse <span class="logo-ai">AI</span></span>
+          </a>
+          <p class="footer-tagline">Eat smarter. Train better. Live healthier with AI-powered nutrition intelligence.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#ai-rec">AI Plans</a></li>
+            <li><a href="#meals">Meal Library</a></li>
+            <li><a href="#calculator">Calorie Calc</a></li>
+            <li><a href="#products">Supplements</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Nutrition Guide</a></li>
+            <li><a href="#">Research</a></li>
+            <li><a href="#">API Docs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NutriVerse AI. All rights reserved.</p>
+        <p>Built with 💚 for a healthier world.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <button class="fab" id="fab" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
